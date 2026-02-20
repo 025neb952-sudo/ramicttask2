@@ -1,0 +1,1371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Types of Computer Security — Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;0,900;1,400;1,600&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#f8f6f1;
+  --white:#ffffff;
+  --surface:#f2efe8;
+  --border:#e0dbd0;
+  --border2:#ccc7b8;
+  --text:#1e1c18;
+  --text2:#4a4740;
+  --text3:#8a8578;
+  --navy:#1c3557;
+  --navy-lt:#e8eef6;
+  --navy-md:#c5d4e8;
+  --teal:#0d6060;
+  --teal-lt:#e6f4f4;
+  --amber:#8a5500;
+  --amber-lt:#fdf3e3;
+  --green:#1a5c2a;
+  --green-lt:#e8f5ec;
+  --rose:#8c1c1c;
+  --rose-lt:#fdf0f0;
+  --purple:#4c1d8c;
+  --purple-lt:#f2ecfc;
+  --indigo:#1e3a8a;
+  --indigo-lt:#eff4ff;
+  --shadow:0 1px 8px rgba(30,28,24,0.07);
+  --shadow2:0 4px 20px rgba(30,28,24,0.11);
+  --radius:12px;
+}
+
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Instrument Sans',sans-serif;
+  font-size:15.5px;
+  line-height:1.75;
+}
+
+/* ══════════════ SIDEBAR ══════════════ */
+.sidebar{
+  position:fixed;
+  left:0;top:0;bottom:0;width:252px;
+  background:var(--white);
+  border-right:1px solid var(--border);
+  overflow-y:auto;
+  z-index:200;
+  display:flex;flex-direction:column;
+}
+
+.sb-logo{
+  background:var(--navy);
+  color:#fff;
+  padding:22px 18px 18px;
+  flex-shrink:0;
+}
+.sb-logo h2{
+  font-family:'Fraunces',serif;
+  font-weight:900;
+  font-size:1rem;
+  line-height:1.3;
+  margin-bottom:4px;
+}
+.sb-logo span{
+  font-size:0.62rem;
+  font-family:'Fira Code',monospace;
+  letter-spacing:1px;
+  opacity:0.65;
+  text-transform:uppercase;
+}
+
+.sb-section{padding:10px 0 4px;}
+.sb-label{
+  padding:6px 16px 3px;
+  font-size:0.6rem;
+  text-transform:uppercase;
+  letter-spacing:1.8px;
+  color:var(--text3);
+  font-family:'Fira Code',monospace;
+}
+.sb-link{
+  display:block;
+  padding:6px 16px 6px 22px;
+  font-size:0.76rem;
+  color:var(--text2);
+  text-decoration:none;
+  border-left:3px solid transparent;
+  transition:all 0.18s;
+  line-height:1.4;
+}
+.sb-link:hover{color:var(--navy);background:var(--navy-lt);border-left-color:var(--navy);}
+.sb-link.active{color:var(--navy);background:var(--navy-lt);border-left-color:var(--navy);font-weight:600;}
+
+/* ══════════════ MAIN ══════════════ */
+.main{margin-left:252px;}
+
+/* ══════════════ HERO ══════════════ */
+.hero{
+  background:linear-gradient(140deg, #1c3557 0%, #152840 45%, #0a1e33 100%);
+  color:#fff;
+  padding:72px 60px 64px;
+  position:relative;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 60% 60% at 90% 10%, rgba(255,255,255,0.06) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 40% at 10% 90%, rgba(45,180,200,0.08) 0%, transparent 50%);
+}
+.hero::after{
+  content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,#38bdf8,#34d399,#fbbf24,#f87171,#a78bfa);
+}
+
+.hero-inner{position:relative;z-index:1;max-width:680px;}
+.hero-pill{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.2);
+  color:rgba(255,255,255,0.88);
+  font-family:'Fira Code',monospace;font-size:0.65rem;
+  letter-spacing:1.2px;text-transform:uppercase;
+  padding:4px 12px;border-radius:999px;margin-bottom:22px;
+}
+.hero h1{
+  font-family:'Fraunces',serif;
+  font-size:clamp(2.2rem,4.5vw,3.4rem);
+  font-weight:900;
+  line-height:1.1;
+  letter-spacing:-0.5px;
+  margin-bottom:14px;
+}
+.hero h1 em{font-style:italic;color:#7dd3fc;}
+.hero p{opacity:0.78;font-size:0.95rem;max-width:520px;margin-bottom:36px;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.hero-stat label{display:block;font-size:0.6rem;font-family:'Fira Code',monospace;letter-spacing:1.5px;text-transform:uppercase;opacity:0.6;margin-bottom:2px;}
+.hero-stat span{font-family:'Fraunces',serif;font-size:1.5rem;font-weight:700;}
+
+/* ══════════════ CONTENT ══════════════ */
+.content{padding:48px 60px;max-width:900px;}
+
+/* ══════════════ SECTION ══════════════ */
+.sec{margin-bottom:60px;}
+.sec-tag{
+  font-family:'Fira Code',monospace;
+  font-size:0.6rem;letter-spacing:2px;text-transform:uppercase;
+  color:var(--text3);margin-bottom:5px;
+}
+.sec-title{
+  font-family:'Fraunces',serif;
+  font-size:2rem;font-weight:900;
+  color:var(--text);
+  padding-bottom:12px;
+  border-bottom:2px solid var(--border);
+  margin-bottom:24px;
+  position:relative;
+}
+.sec-title::after{
+  content:'';position:absolute;bottom:-2px;left:0;
+  width:48px;height:2px;background:var(--navy);
+}
+
+/* ══════════════ SECURITY TYPE CARDS ══════════════ */
+.types-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-bottom:32px;}
+
+.type-card{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  overflow:hidden;
+  box-shadow:var(--shadow);
+  transition:transform 0.2s,box-shadow 0.2s;
+}
+.type-card:hover{transform:translateY(-3px);box-shadow:var(--shadow2);}
+
+.type-head{
+  display:flex;align-items:center;gap:12px;
+  padding:18px 20px 14px;
+  border-bottom:1px solid var(--border);
+}
+.type-icon{
+  width:38px;height:38px;min-width:38px;
+  border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.15rem;
+}
+.type-num{
+  font-family:'Fira Code',monospace;
+  font-size:0.6rem;color:var(--text3);
+  letter-spacing:1px;text-transform:uppercase;
+  margin-bottom:1px;
+}
+.type-name{
+  font-family:'Fraunces',serif;
+  font-weight:700;font-size:1rem;
+}
+.type-body{padding:16px 20px;}
+.type-body p{font-size:0.82rem;color:var(--text2);margin-bottom:10px;}
+.type-body p:last-child{margin-bottom:0;}
+
+.tag{
+  display:inline-block;
+  font-family:'Fira Code',monospace;
+  font-size:0.6rem;letter-spacing:0.8px;
+  padding:2px 8px;border-radius:4px;
+  margin-right:4px;margin-bottom:4px;
+  text-transform:uppercase;
+}
+
+/* Color pairs */
+.c-navy .type-icon{background:var(--navy-lt);color:var(--navy);}
+.c-teal .type-icon{background:var(--teal-lt);color:var(--teal);}
+.c-amber .type-icon{background:var(--amber-lt);color:var(--amber);}
+.c-green .type-icon{background:var(--green-lt);color:var(--green);}
+.c-rose .type-icon{background:var(--rose-lt);color:var(--rose);}
+.c-purple .type-icon{background:var(--purple-lt);color:var(--purple);}
+.c-indigo .type-icon{background:var(--indigo-lt);color:var(--indigo);}
+.c-teal2 .type-icon{background:#e6f0f8;color:#0c5a7a;}
+.c-sage .type-icon{background:#eaf3ed;color:#2a6040;}
+.c-gold .type-icon{background:#fdf5e3;color:#7a5000;}
+
+.c-navy .type-name{color:var(--navy);}
+.c-teal .type-name{color:var(--teal);}
+.c-amber .type-name{color:var(--amber);}
+.c-green .type-name{color:var(--green);}
+.c-rose .type-name{color:var(--rose);}
+.c-purple .type-name{color:var(--purple);}
+.c-indigo .type-name{color:var(--indigo);}
+.c-teal2 .type-name{color:#0c5a7a;}
+.c-sage .type-name{color:#2a6040;}
+.c-gold .type-name{color:#7a5000;}
+
+.tag-navy{background:var(--navy-lt);color:var(--navy);}
+.tag-teal{background:var(--teal-lt);color:var(--teal);}
+.tag-amber{background:var(--amber-lt);color:var(--amber);}
+.tag-green{background:var(--green-lt);color:var(--green);}
+.tag-rose{background:var(--rose-lt);color:var(--rose);}
+.tag-purple{background:var(--purple-lt);color:var(--purple);}
+
+/* ══════════════ BOX ══════════════ */
+.box{border-radius:10px;padding:18px 22px;margin:18px 0;border-left:4px solid;}
+.bx-navy{background:var(--navy-lt);border-color:var(--navy);}
+.bx-teal{background:var(--teal-lt);border-color:var(--teal);}
+.bx-amber{background:var(--amber-lt);border-color:var(--amber);}
+.bx-green{background:var(--green-lt);border-color:var(--green);}
+.bx-rose{background:var(--rose-lt);border-color:var(--rose);}
+.bx-purple{background:var(--purple-lt);border-color:var(--purple);}
+.box-title{
+  font-family:'Fraunces',serif;font-weight:700;font-size:0.85rem;
+  text-transform:uppercase;letter-spacing:0.5px;margin-bottom:6px;
+}
+.bx-navy .box-title{color:var(--navy);}
+.bx-teal .box-title{color:var(--teal);}
+.bx-amber .box-title{color:var(--amber);}
+.bx-green .box-title{color:var(--green);}
+.bx-rose .box-title{color:var(--rose);}
+.bx-purple .box-title{color:var(--purple);}
+.box p{font-size:0.84rem;color:var(--text2);margin:0;}
+
+/* ══════════════ Q&A SECTIONS ══════════════ */
+.qa-header{
+  display:flex;align-items:center;gap:14px;
+  padding:16px 22px;
+  border-radius:10px 10px 0 0;
+  margin-bottom:0;
+}
+.qa-hd-navy{background:var(--navy);}
+.qa-hd-teal{background:var(--teal);}
+.qa-hd-green{background:var(--green);}
+.qa-hd-purple{background:var(--purple);}
+.qa-hd-amber{background:var(--amber);}
+
+.qa-header h3{
+  font-family:'Fraunces',serif;
+  font-weight:700;font-size:1.05rem;color:#fff;
+}
+.qa-header span{
+  font-family:'Fira Code',monospace;
+  font-size:0.62rem;color:rgba(255,255,255,0.65);
+  margin-left:auto;letter-spacing:1px;
+}
+
+.qa-body{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-top:none;
+  border-radius:0 0 10px 10px;
+  margin-bottom:28px;
+  overflow:hidden;
+}
+
+.qa-item{
+  border-bottom:1px solid var(--border);
+  cursor:pointer;
+  transition:background 0.15s;
+}
+.qa-item:last-child{border-bottom:none;}
+.qa-item:hover{background:var(--bg);}
+
+.qa-question{
+  display:flex;align-items:flex-start;gap:12px;
+  padding:16px 20px;
+}
+.qa-qnum{
+  font-family:'Fira Code',monospace;
+  font-size:0.65rem;
+  min-width:26px;height:22px;
+  background:var(--surface);
+  border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  color:var(--text3);margin-top:2px;flex-shrink:0;
+  font-weight:500;
+}
+.qa-qtxt{
+  font-weight:600;font-size:0.88rem;color:var(--text);flex:1;line-height:1.5;
+}
+.qa-arrow{
+  color:var(--text3);font-size:1rem;
+  transition:transform 0.25s;margin-top:1px;flex-shrink:0;
+}
+.qa-item.open .qa-arrow{transform:rotate(180deg);color:var(--navy);}
+
+.qa-answer{
+  max-height:0;overflow:hidden;
+  transition:max-height 0.35s ease;
+  padding:0 20px 0 58px;
+}
+.qa-item.open .qa-answer{max-height:600px;}
+.qa-answer-inner{
+  padding-bottom:18px;
+  font-size:0.85rem;color:var(--text2);line-height:1.75;
+  border-top:1px dashed var(--border);padding-top:14px;
+}
+.qa-answer-inner strong{color:var(--text);}
+.qa-answer-inner ul{padding-left:18px;margin:8px 0;}
+.qa-answer-inner li{margin-bottom:5px;}
+
+/* ══════════════ PRACTICAL CARDS ══════════════ */
+.prac-grid{display:grid;grid-template-columns:repeat(1,1fr);gap:16px;}
+.prac-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);
+}
+.prac-head{
+  display:flex;align-items:center;gap:12px;
+  padding:16px 20px;background:var(--surface);
+  border-bottom:1px solid var(--border);
+}
+.prac-icon{font-size:1.3rem;}
+.prac-title{
+  font-family:'Fraunces',serif;font-weight:700;font-size:0.98rem;
+  color:var(--text);
+}
+.prac-num{
+  font-family:'Fira Code',monospace;font-size:0.62rem;
+  color:var(--text3);margin-left:auto;letter-spacing:1px;
+}
+.prac-body{padding:18px 20px;}
+.prac-body p{font-size:0.83rem;color:var(--text2);margin-bottom:10px;}
+.steps{list-style:none;padding:0;}
+.steps li{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:0.82rem;color:var(--text2);
+  padding:7px 0;border-bottom:1px solid var(--border);
+}
+.steps li:last-child{border-bottom:none;}
+.step-dot{
+  width:20px;height:20px;min-width:20px;
+  background:var(--navy);color:#fff;
+  border-radius:5px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.65rem;font-family:'Fira Code',monospace;
+  font-weight:500;margin-top:2px;
+}
+
+/* ══════════════ SUMMARY TABLE ══════════════ */
+.summary-table{
+  width:100%;border-collapse:collapse;
+  background:var(--white);border-radius:10px;overflow:hidden;
+  box-shadow:var(--shadow);font-size:0.82rem;margin:20px 0;
+}
+.summary-table th{
+  background:var(--navy);color:#fff;
+  padding:11px 16px;text-align:left;
+  font-family:'Fira Code',monospace;font-size:0.7rem;
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.summary-table td{
+  padding:10px 16px;border-bottom:1px solid var(--border);
+  color:var(--text2);vertical-align:top;
+}
+.summary-table tr:last-child td{border-bottom:none;}
+.summary-table tr:nth-child(even) td{background:#faf9f5;}
+
+code{
+  font-family:'Fira Code',monospace;font-size:0.78em;
+  background:var(--surface);padding:1px 6px;
+  border-radius:3px;color:var(--navy);
+}
+
+/* ══════════════ DIVIDER ══════════════ */
+hr.div{border:none;border-top:1px solid var(--border);margin:48px 0;}
+
+/* ══════════════ FOOTER ══════════════ */
+footer{
+  background:var(--navy);color:rgba(255,255,255,0.75);
+  padding:28px 60px;margin-left:252px;
+  font-size:0.75rem;display:flex;
+  justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;
+}
+footer strong{color:#fff;}
+
+/* ══════════════ RESPONSIVE ══════════════ */
+@media(max-width:880px){
+  .sidebar{display:none;}
+  .main,.footer{margin-left:0;}
+  footer{margin-left:0;}
+  .content{padding:28px 20px;}
+  .hero{padding:44px 20px;}
+  .types-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════ SIDEBAR ══════ -->
+<nav class="sidebar">
+  <div class="sb-logo">
+    <h2>Types of Computer Security</h2>
+    <span>// Study Guide · 2025</span>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Types of Security</div>
+    <a class="sb-link active" href="#types">All 10 Types Overview</a>
+    <a class="sb-link" href="#physical">Physical Security</a>
+    <a class="sb-link" href="#system">System / OS Security</a>
+    <a class="sb-link" href="#network">Network Security</a>
+    <a class="sb-link" href="#data">Data / Information Security</a>
+    <a class="sb-link" href="#application">Application Security</a>
+    <a class="sb-link" href="#user">User / Personal Security</a>
+    <a class="sb-link" href="#cyber">Cyber Security</a>
+    <a class="sb-link" href="#cloud">Cloud Security</a>
+    <a class="sb-link" href="#legal">Legal / Ethical Security</a>
+  </div>
+
+  <div class="sb-section">
+    <div class="sb-label">Questions</div>
+    <a class="sb-link" href="#vsq">Very Short Questions</a>
+    <a class="sb-link" href="#sq">Short Questions</a>
+    <a class="sb-link" href="#lq">Long Questions</a>
+    <a class="sb-link" href="#prac">Practical Questions</a>
+  </div>
+</nav>
+
+<!-- ══════ MAIN ══════ -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="hero-pill">📚 Computer Science · Study Guide</div>
+    <h1>Types of<br/><em>Computer Security</em></h1>
+    <p>A complete reference covering all 10 types of computer security with detailed explanations, examples, and complete Q&A for examination preparation.</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><label>Security Types</label><span>10</span></div>
+      <div class="hero-stat"><label>Questions</label><span>35+</span></div>
+      <div class="hero-stat"><label>Practicals</label><span>5</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════ TYPES OVERVIEW ══════════════ -->
+<div class="sec" id="types">
+  <div class="sec-tag">Chapter Overview</div>
+  <h2 class="sec-title">Types of Security in Computer</h2>
+
+  <p style="color:var(--text2);margin-bottom:24px;">Computer security refers to the protection of computer systems, networks, and data from theft, damage, or unauthorized access. It encompasses a wide range of practices, tools, and policies. There are <strong>10 major types</strong> of computer security, each addressing a different layer or aspect of the system.</p>
+
+  <div class="types-grid" id="physical">
+
+    <!-- 1. Physical -->
+    <div class="type-card c-navy">
+      <div class="type-head">
+        <div class="type-icon">🏢</div>
+        <div>
+          <div class="type-num">Type 01</div>
+          <div class="type-name">Physical Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Physical security</strong> refers to the protection of hardware, software, networks, and data from physical actions and events that could cause serious loss or damage to a computer system.</p>
+        <p>It involves protecting computer equipment and infrastructure from theft, vandalism, natural disasters, fire, and unauthorized physical access.</p>
+        <p><strong>Examples:</strong> Locked server rooms, CCTV cameras, biometric access scanners, security guards, cable locks on laptops, UPS (Uninterruptible Power Supply), fire suppression systems.</p>
+        <p><strong>Measures:</strong></p>
+        <span class="tag tag-navy">Access Control</span>
+        <span class="tag tag-navy">Surveillance</span>
+        <span class="tag tag-navy">Alarm Systems</span>
+        <span class="tag tag-navy">Cable Locks</span>
+        <span class="tag tag-navy">Biometrics</span>
+      </div>
+    </div>
+
+    <!-- 2. System Security -->
+    <div class="type-card c-teal" id="system">
+      <div class="type-head">
+        <div class="type-icon">🖥️</div>
+        <div>
+          <div class="type-num">Type 02</div>
+          <div class="type-name">System (OS) Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>System or Operating System security</strong> focuses on protecting the operating system and its resources from unauthorized use, modification, or corruption.</p>
+        <p>The OS is the foundation of a computer — if it is compromised, all applications and data on it are at risk. System security ensures the OS works correctly and cannot be tampered with.</p>
+        <p><strong>Examples:</strong> User account control (UAC), OS updates/patches, group policies, Windows Defender, Linux file permissions (chmod), bootloader passwords.</p>
+        <span class="tag tag-teal">Patch Management</span>
+        <span class="tag tag-teal">User Accounts</span>
+        <span class="tag tag-teal">File Permissions</span>
+        <span class="tag tag-teal">Antivirus</span>
+      </div>
+    </div>
+
+    <!-- 3. Network Security -->
+    <div class="type-card c-amber" id="network">
+      <div class="type-head">
+        <div class="type-icon">🌐</div>
+        <div>
+          <div class="type-num">Type 03</div>
+          <div class="type-name">Network Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Network security</strong> involves policies, practices, and technologies to monitor and prevent unauthorized access, misuse, modification, or denial of a computer network.</p>
+        <p>It protects the usability and integrity of networks and data, targeting both hardware and software technologies.</p>
+        <p><strong>Examples:</strong> Firewalls, VPNs, Intrusion Detection Systems (IDS), WPA3 Wi-Fi encryption, SSL/TLS certificates, network segmentation, packet filtering.</p>
+        <span class="tag tag-amber">Firewall</span>
+        <span class="tag tag-amber">VPN</span>
+        <span class="tag tag-amber">IDS/IPS</span>
+        <span class="tag tag-amber">Encryption</span>
+      </div>
+    </div>
+
+    <!-- 4. Data Security -->
+    <div class="type-card c-green" id="data">
+      <div class="type-head">
+        <div class="type-icon">🗄️</div>
+        <div>
+          <div class="type-num">Type 04</div>
+          <div class="type-name">Data / Information Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Data security</strong> refers to protective measures applied to prevent unauthorized access to computers, databases, websites, and ensuring data confidentiality, integrity, and availability (CIA Triad).</p>
+        <p>It covers data at rest (stored), data in transit (being transferred), and data in use.</p>
+        <p><strong>Examples:</strong> Database encryption, data masking, regular backups, access controls, data loss prevention (DLP) tools, RAID storage systems.</p>
+        <span class="tag tag-green">Encryption</span>
+        <span class="tag tag-green">Backup</span>
+        <span class="tag tag-green">Access Control</span>
+        <span class="tag tag-green">DLP</span>
+      </div>
+    </div>
+
+    <!-- 5. Application Security -->
+    <div class="type-card c-rose" id="application">
+      <div class="type-head">
+        <div class="type-icon">📱</div>
+        <div>
+          <div class="type-num">Type 05</div>
+          <div class="type-name">Application Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Application security</strong> encompasses measures taken to improve the security of an application — finding, fixing, and preventing security vulnerabilities during the software development lifecycle (SDLC).</p>
+        <p>It addresses weaknesses in web apps, mobile apps, and desktop software that attackers could exploit.</p>
+        <p><strong>Examples:</strong> OWASP Top 10 guidelines, input validation, SQL injection prevention, web application firewalls (WAF), code reviews, penetration testing.</p>
+        <span class="tag tag-rose">OWASP</span>
+        <span class="tag tag-rose">Input Validation</span>
+        <span class="tag tag-rose">WAF</span>
+        <span class="tag tag-rose">Code Review</span>
+      </div>
+    </div>
+
+    <!-- 6. User Security -->
+    <div class="type-card c-purple" id="user">
+      <div class="type-head">
+        <div class="type-icon">👤</div>
+        <div>
+          <div class="type-num">Type 06</div>
+          <div class="type-name">User / Personal Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>User or personal security</strong> involves practices and tools that individual users adopt to protect their personal information, accounts, and devices from cyber threats.</p>
+        <p>Since humans are often the weakest link in security, user awareness and behavior are critical.</p>
+        <p><strong>Examples:</strong> Strong passwords, 2FA (two-factor authentication), not clicking suspicious links, regular password changes, using password managers, privacy settings on social media.</p>
+        <span class="tag tag-purple">2FA</span>
+        <span class="tag tag-purple">Strong Passwords</span>
+        <span class="tag tag-purple">Awareness</span>
+        <span class="tag tag-purple">Privacy Settings</span>
+      </div>
+    </div>
+
+    <!-- 7. Cyber Security -->
+    <div class="type-card c-indigo" id="cyber">
+      <div class="type-head">
+        <div class="type-icon">🛡️</div>
+        <div>
+          <div class="type-num">Type 07</div>
+          <div class="type-name">Cyber Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Cyber security</strong> is the practice of protecting systems, networks, and programs from digital attacks. It is a broad field that encompasses all other security types in the context of the internet and connected devices.</p>
+        <p>It addresses threats from cybercriminals, state-sponsored hackers, and malicious insiders operating through cyberspace.</p>
+        <p><strong>Examples:</strong> Threat intelligence platforms, Security Operations Centers (SOC), ethical hacking, SIEM systems, incident response, zero-trust architecture.</p>
+        <span class="tag tag-navy">Threat Intel</span>
+        <span class="tag tag-navy">SOC</span>
+        <span class="tag tag-navy">Pen Testing</span>
+        <span class="tag tag-navy">SIEM</span>
+      </div>
+    </div>
+
+    <!-- 8. Cloud Security -->
+    <div class="type-card c-teal2" id="cloud">
+      <div class="type-head">
+        <div class="type-icon">☁️</div>
+        <div>
+          <div class="type-num">Type 08</div>
+          <div class="type-name">Cloud Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Cloud security</strong> is a set of policies, controls, procedures, and technologies that work together to protect cloud-based systems, data, and infrastructure from threats.</p>
+        <p>As more organizations move data to the cloud, securing cloud environments has become critical. Cloud security operates on a shared responsibility model between the cloud provider and customer.</p>
+        <p><strong>Examples:</strong> AWS IAM (Identity & Access Management), Google Cloud Armor, Azure Security Center, cloud encryption, multi-region backups, API security.</p>
+        <span class="tag tag-teal">IAM</span>
+        <span class="tag tag-teal">Encryption</span>
+        <span class="tag tag-teal">Backup</span>
+        <span class="tag tag-teal">Monitoring</span>
+      </div>
+    </div>
+
+    <!-- 9. Legal / Ethical Security -->
+    <div class="type-card c-gold" id="legal">
+      <div class="type-head">
+        <div class="type-icon">⚖️</div>
+        <div>
+          <div class="type-num">Type 09</div>
+          <div class="type-name">Legal / Ethical Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Legal and ethical security</strong> encompasses laws, regulations, standards, and ethical guidelines that govern how computer systems and data should be protected and used responsibly.</p>
+        <p>It ensures organizations and individuals comply with legal obligations related to data protection, privacy, intellectual property, and digital conduct.</p>
+        <p><strong>Examples:</strong> Nepal's Electronic Transaction Act 2063, GDPR (EU), HIPAA (healthcare), copyright law, ethical hacking guidelines, privacy policies.</p>
+        <span class="tag tag-amber">ETA 2063</span>
+        <span class="tag tag-amber">GDPR</span>
+        <span class="tag tag-amber">Privacy Law</span>
+        <span class="tag tag-amber">Ethics</span>
+      </div>
+    </div>
+
+    <!-- 10. Operational Security placeholder to fill grid -->
+    <div class="type-card c-sage">
+      <div class="type-head">
+        <div class="type-icon">🔄</div>
+        <div>
+          <div class="type-num">Type 10</div>
+          <div class="type-name">Operational Security</div>
+        </div>
+      </div>
+      <div class="type-body">
+        <p><strong>Operational security (OPSEC)</strong> is a process that identifies critical information and determines if friendly actions can be observed by adversaries — then implements measures to prevent exploitation.</p>
+        <p>It originated in military context but is widely applied in business to protect sensitive operational processes and information from leaking to competitors or attackers.</p>
+        <p><strong>Examples:</strong> Secure document destruction, need-to-know access policies, employee background checks, secure communication channels, incident response procedures.</p>
+        <span class="tag tag-green">Need-to-Know</span>
+        <span class="tag tag-green">Policies</span>
+        <span class="tag tag-green">Procedures</span>
+        <span class="tag tag-green">OPSEC</span>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Summary Table -->
+  <table class="summary-table">
+    <thead>
+      <tr><th>#</th><th>Security Type</th><th>Protects</th><th>Key Tool / Method</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>1</td><td><strong>Physical</strong></td><td>Hardware, buildings, equipment</td><td>CCTV, locks, biometrics</td></tr>
+      <tr><td>2</td><td><strong>System / OS</strong></td><td>Operating system &amp; its resources</td><td>Patching, antivirus, UAC</td></tr>
+      <tr><td>3</td><td><strong>Network</strong></td><td>Networks &amp; communications</td><td>Firewall, VPN, IDS</td></tr>
+      <tr><td>4</td><td><strong>Data / Information</strong></td><td>Stored &amp; transmitted data</td><td>Encryption, backup, DLP</td></tr>
+      <tr><td>5</td><td><strong>Application</strong></td><td>Software applications</td><td>WAF, code review, OWASP</td></tr>
+      <tr><td>6</td><td><strong>User / Personal</strong></td><td>Individual accounts &amp; behavior</td><td>2FA, strong passwords</td></tr>
+      <tr><td>7</td><td><strong>Cyber Security</strong></td><td>Entire digital ecosystem</td><td>SOC, SIEM, pen testing</td></tr>
+      <tr><td>8</td><td><strong>Cloud</strong></td><td>Cloud-based systems &amp; data</td><td>IAM, cloud encryption</td></tr>
+      <tr><td>9</td><td><strong>Legal / Ethical</strong></td><td>Legal compliance &amp; ethics</td><td>ETA 2063, GDPR, policies</td></tr>
+      <tr><td>10</td><td><strong>Operational</strong></td><td>Operational processes &amp; info</td><td>OPSEC, policies, procedures</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<hr class="div"/>
+
+<!-- ══════════════ VERY SHORT QUESTIONS ══════════════ -->
+<div class="sec" id="vsq">
+  <div class="sec-tag">Section A</div>
+  <h2 class="sec-title">Very Short Questions</h2>
+
+  <div class="qa-header qa-hd-navy">
+    <h3>📝 Very Short Answer Questions</h3>
+    <span>1–2 lines each · Click to expand</span>
+  </div>
+  <div class="qa-body">
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q1</span>
+        <span class="qa-qtxt">What is computer security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Computer security is the protection of computer systems, networks, hardware, software, and data from unauthorized access, damage, theft, or disruption. It involves using tools, policies, and practices to keep digital assets safe.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q2</span>
+        <span class="qa-qtxt">Name any two types of computer security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Two types of computer security are: <strong>(1) Physical Security</strong> — protecting hardware from physical threats, and <strong>(2) Network Security</strong> — protecting networks from unauthorized access and attacks.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q3</span>
+        <span class="qa-qtxt">Which security protects hardware?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Physical Security</strong> protects hardware. It involves measures such as locked rooms, CCTV cameras, cable locks, biometric access systems, and security guards to prevent physical theft or damage to computer hardware.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q4</span>
+        <span class="qa-qtxt">What is data security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Data security is the process of protecting digital data — such as files, databases, and records — from unauthorized access, corruption, or theft. It ensures data remains confidential, accurate, and available (CIA Triad).
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q5</span>
+        <span class="qa-qtxt">What is network security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Network security refers to the policies, practices, and technologies used to protect computer networks and their resources from unauthorized access, misuse, attacks, or data theft. Examples include firewalls and VPNs.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q6</span>
+        <span class="qa-qtxt">What is cyber security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Cyber security is the practice of protecting computer systems, networks, and programs from digital attacks. It covers threats from hackers, malware, ransomware, and other online dangers to ensure safe use of digital technology.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q7</span>
+        <span class="qa-qtxt">Write one example of physical security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        One example of physical security is a <strong>biometric fingerprint scanner</strong> at the entrance of a server room. It ensures only authorized personnel can physically access the servers, preventing theft or tampering.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q8</span>
+        <span class="qa-qtxt">What is cloud security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Cloud security is a set of technologies, policies, and controls designed to protect data, applications, and infrastructure stored and processed in cloud computing environments (like Google Drive, AWS, or Microsoft Azure) from cyber threats.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q9</span>
+        <span class="qa-qtxt">What is 2FA?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>2FA (Two-Factor Authentication)</strong> is a security process that requires users to verify their identity using two different methods — typically something they know (password) and something they have (OTP sent to phone). It adds an extra layer of protection to accounts.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q10</span>
+        <span class="qa-qtxt">What is system security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        System security (or OS security) refers to the protection of an operating system and its resources from unauthorized use, modification, or attacks. It involves keeping the OS patched and updated, controlling user privileges, and using antivirus software.
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ SHORT QUESTIONS ══════════════ -->
+<div class="sec" id="sq">
+  <div class="sec-tag">Section B</div>
+  <h2 class="sec-title">Short Questions</h2>
+
+  <div class="qa-header qa-hd-teal">
+    <h3>📋 Short Answer Questions</h3>
+    <span>3–5 lines each · Click to expand</span>
+  </div>
+  <div class="qa-body">
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q1</span>
+        <span class="qa-qtxt">Explain physical security with one example.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Physical security</strong> is the protection of computer hardware, software, networks, and data from physical threats such as theft, vandalism, fire, floods, and unauthorized physical access. It is the first line of defense — if someone can physically access a machine, all software security can be bypassed.<br/><br/>
+        <strong>Example:</strong> A bank's data center uses biometric fingerprint scanners at the entrance, 24/7 CCTV surveillance, security guards, and a mantrap (double door system) so only one person enters at a time. Additionally, all server racks are locked, and a fire suppression system (halon gas) automatically activates in case of fire.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q2</span>
+        <span class="qa-qtxt">Define network security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Network security</strong> is the practice of implementing policies, procedures, and technologies to protect a computer network and its resources from unauthorized access, attacks, data breaches, and misuse.<br/><br/>
+        Network security covers both hardware and software components. It targets a wide variety of threats and stops them from entering or spreading inside a network. Key components include: firewalls (block unauthorized traffic), VPNs (encrypt communications), IDS/IPS (detect and block intrusions), Wi-Fi encryption (WPA3), and network segmentation (isolating parts of the network to limit damage if breached).
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q3</span>
+        <span class="qa-qtxt">What is application security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Application security</strong> refers to security measures implemented at the application level to prevent unauthorized access, data theft, and exploitation of vulnerabilities within software applications. It addresses security throughout the software development lifecycle (SDLC).<br/><br/>
+        Common application security practices include: <strong>input validation</strong> (rejecting malicious input), <strong>SQL injection prevention</strong>, <strong>HTTPS enforcement</strong>, regular <strong>code reviews</strong>, <strong>penetration testing</strong>, using <strong>Web Application Firewalls (WAF)</strong>, and following <strong>OWASP Top 10</strong> guidelines to address the most critical web application security risks.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q4</span>
+        <span class="qa-qtxt">Why is data security important?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Data security is critically important for several reasons:
+        <ul>
+          <li><strong>Protecting Privacy:</strong> Sensitive personal data (medical records, financial info, passwords) must be protected from unauthorized access.</li>
+          <li><strong>Preventing Financial Loss:</strong> Data breaches cost organizations millions — in Nepal, digital banking fraud is a growing concern.</li>
+          <li><strong>Legal Compliance:</strong> Nepal's Privacy Act 2075 and ETA 2063 legally require organizations to protect user data.</li>
+          <li><strong>Maintaining Trust:</strong> Customers trust companies that protect their data. Breaches destroy reputation.</li>
+          <li><strong>Business Continuity:</strong> Data loss (from ransomware, hardware failure) can halt business operations entirely.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q5</span>
+        <span class="qa-qtxt">Write any three methods of user security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Three important methods of user / personal security are:<br/><br/>
+        <strong>1. Strong Passwords:</strong> Using passwords that are at least 12 characters long, mix of uppercase, lowercase, numbers, and symbols. Avoiding obvious passwords like <code>password123</code>. Using a password manager to generate and store complex passwords securely.<br/><br/>
+        <strong>2. Two-Factor Authentication (2FA):</strong> Enabling 2FA on all accounts adds a second verification step (OTP, authenticator app) so that even if a password is stolen, accounts remain secure.<br/><br/>
+        <strong>3. Phishing Awareness:</strong> Recognizing and avoiding phishing emails and fake websites that try to steal login credentials. Checking URLs carefully, not clicking unknown links, and verifying the sender's email address.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q6</span>
+        <span class="qa-qtxt">Explain system security briefly.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>System security</strong> (Operating System security) focuses on protecting the OS from vulnerabilities, unauthorized modifications, malware, and exploitation. Since the OS manages all hardware and software resources, compromising it gives attackers complete control of the system.<br/><br/>
+        Key system security practices include: <strong>Regular OS updates</strong> (patch known vulnerabilities), <strong>User Account Control (UAC)</strong> (limiting privileges), <strong>Antivirus/Anti-malware</strong> software, <strong>disk encryption</strong> (BitLocker/FileVault), <strong>secure boot</strong> (prevents unauthorized OS loading), <strong>file permissions</strong> (Linux <code>chmod</code>), and <strong>disabling unnecessary services</strong>.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q7</span>
+        <span class="qa-qtxt">What is cloud security? Give examples.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Cloud security</strong> refers to the technologies, policies, and controls used to protect data, applications, and cloud infrastructure from threats. Cloud computing involves storing and processing data on remote servers — this introduces unique risks compared to on-premises systems.<br/><br/>
+        <strong>Examples of cloud security tools/measures:</strong>
+        <ul>
+          <li><strong>AWS IAM</strong> — controls who can access which cloud resources</li>
+          <li><strong>Google Cloud Armor</strong> — protects against DDoS attacks</li>
+          <li><strong>Azure Active Directory</strong> — manages identity and access</li>
+          <li><strong>Data Encryption at Rest</strong> — encrypts stored cloud data</li>
+          <li><strong>Multi-factor Authentication</strong> — secures cloud account access</li>
+          <li><strong>Regular Backups</strong> — across multiple geographic regions</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q8</span>
+        <span class="qa-qtxt">Write the importance of cyber security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        The importance of cyber security in modern times:
+        <ul>
+          <li><strong>Protects Sensitive Data:</strong> Safeguards personal, financial, and medical data from cybercriminals.</li>
+          <li><strong>Prevents Financial Loss:</strong> Cyber attacks cost businesses billions globally each year.</li>
+          <li><strong>Ensures Business Continuity:</strong> Prevents disruptions from ransomware, DDoS, and system breaches.</li>
+          <li><strong>Protects National Security:</strong> Critical infrastructure (power grids, banking) depends on cyber security.</li>
+          <li><strong>Builds Public Trust:</strong> Users trust digital services that are proven secure.</li>
+          <li><strong>Legal Compliance:</strong> Organizations must meet security standards to comply with laws.</li>
+          <li><strong>Protects Privacy:</strong> Prevents unauthorized surveillance and data harvesting.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q9</span>
+        <span class="qa-qtxt">Differentiate between physical security and data security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <table class="summary-table" style="margin:0;">
+          <thead><tr><th>Aspect</th><th>Physical Security</th><th>Data Security</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Definition</strong></td><td>Protecting hardware from physical threats</td><td>Protecting data from unauthorized access or loss</td></tr>
+            <tr><td><strong>Scope</strong></td><td>Tangible assets (computers, buildings)</td><td>Intangible assets (files, databases, records)</td></tr>
+            <tr><td><strong>Threats</strong></td><td>Theft, fire, flood, vandalism</td><td>Hacking, data breach, ransomware</td></tr>
+            <tr><td><strong>Methods</strong></td><td>Locks, CCTV, biometrics, guards</td><td>Encryption, backup, access control</td></tr>
+            <tr><td><strong>Example</strong></td><td>Server room with keycard access</td><td>Encrypting a database with AES-256</td></tr>
+          </tbody>
+        </table>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">Q10</span>
+        <span class="qa-qtxt">What is legal and ethical security?</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Legal security</strong> refers to compliance with laws and regulations governing how computer systems, data, and networks must be protected. Examples include Nepal's Electronic Transaction Act 2063, GDPR (EU), and HIPAA (US healthcare). Violating these laws results in fines, imprisonment, or civil liability.<br/><br/>
+        <strong>Ethical security</strong> refers to moral principles and professional codes of conduct that guide how individuals and organizations should behave in cyberspace — even when not legally required. This includes responsible disclosure of vulnerabilities, ethical hacking within permission, not misusing access privileges, and respecting user privacy.
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ LONG QUESTIONS ══════════════ -->
+<div class="sec" id="lq">
+  <div class="sec-tag">Section C</div>
+  <h2 class="sec-title">Long Questions</h2>
+
+  <div class="qa-header qa-hd-purple">
+    <h3>📖 Long Answer Questions</h3>
+    <span>Detailed answers · Click to expand</span>
+  </div>
+  <div class="qa-body">
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L1</span>
+        <span class="qa-qtxt">Explain the various types of computer security.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Computer security is the practice of protecting computers, networks, and data from unauthorized access, harm, or theft. There are several types, each addressing different aspects:<br/><br/>
+        <strong>1. Physical Security:</strong> Protects hardware and physical infrastructure through locks, CCTV, biometrics, and guards.<br/>
+        <strong>2. System Security:</strong> Protects the OS through updates, antivirus, and user account controls.<br/>
+        <strong>3. Network Security:</strong> Uses firewalls, VPNs, and IDS to protect networks from attacks.<br/>
+        <strong>4. Data Security:</strong> Uses encryption and backups to protect data at rest and in transit.<br/>
+        <strong>5. Application Security:</strong> Secures software from vulnerabilities through code reviews and WAFs.<br/>
+        <strong>6. User/Personal Security:</strong> Empowers users with 2FA, strong passwords, and cyber awareness.<br/>
+        <strong>7. Cyber Security:</strong> Broad protection of the entire digital ecosystem from online threats.<br/>
+        <strong>8. Cloud Security:</strong> Protects cloud-based systems using IAM, encryption, and monitoring.<br/>
+        <strong>9. Legal/Ethical Security:</strong> Ensures compliance with cyber laws and ethical guidelines.<br/>
+        <strong>10. Operational Security:</strong> Protects operational information and processes from adversaries.<br/><br/>
+        A comprehensive security strategy must address all these layers simultaneously — weaknesses in one layer can compromise all others.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L2</span>
+        <span class="qa-qtxt">Describe physical, network, and data security with examples.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Physical Security:</strong><br/>
+        Physical security protects computer hardware, facilities, and personnel from physical threats. It is the foundation — digital security is meaningless if someone can walk away with a hard drive. Measures include: locked server rooms with biometric access, CCTV surveillance, cable locks on workstations, UPS for power security, fire suppression systems, and security guards. <em>Example: Nepal Rastra Bank's server room requires fingerprint + PIN to enter, has 24/7 CCTV, and fire detection systems.</em><br/><br/>
+        <strong>Network Security:</strong><br/>
+        Network security protects the communications infrastructure from attacks. Networks are the pathways through which data flows — securing these pathways prevents interception, unauthorized access, and attacks. Key technologies: <strong>Firewalls</strong> (block unauthorized packets), <strong>VPNs</strong> (encrypt remote connections), <strong>IDS/IPS</strong> (detect/prevent intrusions), <strong>WPA3</strong> (secure Wi-Fi), <strong>SSL/TLS</strong> (encrypt web traffic). <em>Example: A company installs a next-generation firewall that blocks all incoming traffic except HTTPS, scans for malware, and logs all connection attempts.</em><br/><br/>
+        <strong>Data Security:</strong><br/>
+        Data security protects information from unauthorized access, corruption, or loss. It applies the CIA Triad — Confidentiality, Integrity, Availability. Measures include: <strong>Encryption</strong> (AES-256 for files, TLS for transit), <strong>Access Control</strong> (only authorized users read/write data), <strong>Regular Backups</strong> (3-2-1 rule: 3 copies, 2 media types, 1 offsite), <strong>Data Masking</strong> (hide sensitive parts), <strong>DLP tools</strong> (prevent accidental leakage). <em>Example: A hospital encrypts all patient records with AES-256, performs daily backups to an offsite cloud, and requires nurse staff to have role-based access only to their patients' data.</em>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L3</span>
+        <span class="qa-qtxt">What is cyber security? Explain its role in modern computing.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Definition:</strong> Cyber security is the practice of protecting systems, networks, programs, and data from digital attacks, unauthorized access, and damage. It encompasses technologies, processes, and practices designed to protect all forms of digital information and technology infrastructure.<br/><br/>
+        <strong>Role in Modern Computing:</strong><br/>
+        <ul>
+          <li><strong>Protecting Critical Infrastructure:</strong> Power grids, banking systems, hospitals, and government services are digitized. Cyber security prevents catastrophic failures if these are attacked. In 2021, a ransomware attack on a US pipeline company caused fuel shortages along the East Coast.</li>
+          <li><strong>Enabling E-Commerce & Digital Finance:</strong> Online shopping, eSewa, banking apps, and digital payments depend on cyber security to prevent fraud, theft, and data breaches.</li>
+          <li><strong>Safeguarding Privacy:</strong> Our personal information — location, messages, health data — is stored digitally. Cyber security prevents unauthorized harvesting of this data.</li>
+          <li><strong>Supporting Remote Work:</strong> Post-COVID, millions work remotely. VPNs, endpoint security, and secure cloud tools ensure remote work is productive and safe.</li>
+          <li><strong>National Security:</strong> State-sponsored hackers target government systems. Nepal's nCERT works to protect national digital assets.</li>
+          <li><strong>Incident Response:</strong> When breaches do occur, cyber security provides frameworks (NIST, ISO 27001) to respond, recover, and prevent recurrence.</li>
+        </ul>
+        Without cyber security, modern digital civilization would be fundamentally unsustainable.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L4</span>
+        <span class="qa-qtxt">Discuss different methods used to protect computer systems.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Computer systems can be protected using a layered (defense-in-depth) approach:<br/><br/>
+        <strong>1. Authentication &amp; Access Control:</strong> Using strong passwords, multi-factor authentication (MFA/2FA), role-based access control (RBAC), and biometrics to ensure only authorized users access systems.<br/><br/>
+        <strong>2. Encryption:</strong> Encrypting data at rest (AES-256) and in transit (TLS 1.3) ensures that even if intercepted, data cannot be read. Disk encryption (BitLocker) protects laptops.<br/><br/>
+        <strong>3. Firewalls &amp; Network Controls:</strong> Hardware and software firewalls filter network traffic. Network segmentation isolates critical systems. VPNs secure remote connections.<br/><br/>
+        <strong>4. Antivirus &amp; Anti-malware:</strong> Real-time scanning detects and removes viruses, worms, trojans, ransomware, and spyware before they cause damage.<br/><br/>
+        <strong>5. Regular Updates &amp; Patch Management:</strong> Applying OS and software patches closes known security vulnerabilities that attackers exploit.<br/><br/>
+        <strong>6. Backup &amp; Recovery:</strong> The 3-2-1 backup strategy (3 copies, 2 media types, 1 offsite) ensures data can be recovered after ransomware or hardware failure.<br/><br/>
+        <strong>7. Security Awareness Training:</strong> Educating users to recognize phishing, use strong passwords, and follow security policies — addressing the human factor.<br/><br/>
+        <strong>8. Intrusion Detection &amp; Prevention (IDS/IPS):</strong> Monitoring network traffic for suspicious patterns and automatically blocking detected threats.<br/><br/>
+        <strong>9. Physical Controls:</strong> Locked rooms, cable locks, CCTV, and access badges prevent physical unauthorized access.<br/><br/>
+        <strong>10. Auditing &amp; Monitoring:</strong> Logging all system activities and regularly auditing them helps detect security incidents early.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L5</span>
+        <span class="qa-qtxt">Explain user security and application security in detail.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>User / Personal Security:</strong><br/>
+        Users are often called the "weakest link" in security — most successful attacks exploit human behavior rather than technical vulnerabilities. User security focuses on empowering individuals to protect themselves.<br/><br/>
+        <em>Key practices:</em>
+        <ul>
+          <li><strong>Strong Passwords:</strong> At least 12 characters with mixed case, numbers, and symbols. Never reuse passwords.</li>
+          <li><strong>Two-Factor Authentication (2FA):</strong> OTP via SMS/email or authenticator apps add a critical second layer.</li>
+          <li><strong>Phishing Awareness:</strong> Recognizing fake emails, suspicious links, and impersonation attempts.</li>
+          <li><strong>Software Updates:</strong> Keeping devices updated to patch security holes.</li>
+          <li><strong>Privacy Settings:</strong> Reviewing and tightening social media privacy settings.</li>
+          <li><strong>VPN Usage:</strong> Using VPNs on public Wi-Fi to encrypt traffic.</li>
+          <li><strong>Password Managers:</strong> Tools like Bitwarden or 1Password securely store and generate complex passwords.</li>
+        </ul>
+        <br/>
+        <strong>Application Security:</strong><br/>
+        Application security secures software during and after development to prevent exploitation of vulnerabilities. Since modern life depends on apps — banking, healthcare, communication — app security is critical.<br/><br/>
+        <em>Key practices:</em>
+        <ul>
+          <li><strong>OWASP Top 10:</strong> Addressing the 10 most critical web application risks (SQL injection, XSS, broken auth, etc.).</li>
+          <li><strong>Input Validation:</strong> Rejecting malicious input that could lead to injection attacks.</li>
+          <li><strong>Secure Coding:</strong> Following secure development guidelines throughout the SDLC.</li>
+          <li><strong>Code Reviews &amp; Static Analysis:</strong> Reviewing code for vulnerabilities before deployment.</li>
+          <li><strong>Web Application Firewall (WAF):</strong> Filters malicious HTTP requests to web applications.</li>
+          <li><strong>Penetration Testing:</strong> Ethically attacking the application to find weaknesses before real attackers do.</li>
+          <li><strong>HTTPS Enforcement:</strong> Encrypting all data between browser and server.</li>
+        </ul>
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L6</span>
+        <span class="qa-qtxt">Why is computer security important? Explain with examples.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        Computer security is vital in our digitally dependent world for these reasons:<br/><br/>
+        <strong>1. Protection of Personal Information:</strong> Our bank details, health records, private messages, and ID documents are stored digitally. Without security, hackers can steal identities. <em>Example: The Equifax breach (2017) exposed personal data of 147 million people.</em><br/><br/>
+        <strong>2. Financial Security:</strong> Digital banking, mobile payments (eSewa, Khalti), and e-commerce are vulnerable. <em>Example: A Kathmandu businessman lost Rs. 5 lakhs due to phishing — he clicked a fake bank link and entered his credentials.</em><br/><br/>
+        <strong>3. National Security:</strong> Critical infrastructure (power grids, defense systems, communication networks) is digitized. <em>Example: The 2021 Colonial Pipeline ransomware attack caused fuel shortages across the US East Coast.</em><br/><br/>
+        <strong>4. Business Continuity:</strong> Ransomware can shut down businesses entirely. <em>Example: WannaCry ransomware (2017) shut down the UK's National Health Service, delaying surgeries and patient care.</em><br/><br/>
+        <strong>5. Legal Obligation:</strong> Nepal's ETA 2063 legally requires organizations to protect user data. Breaches can result in criminal penalties.<br/><br/>
+        <strong>6. Academic &amp; Research Integrity:</strong> Schools and universities store student records, research data, and exams. Security prevents leakage. <em>Example: Leaked exam papers undermine educational credibility.</em><br/><br/>
+        In summary, computer security is not optional — it is as essential as locking the door to your home.
+      </div></div>
+    </div>
+
+    <div class="qa-item">
+      <div class="qa-question">
+        <span class="qa-qnum">L7</span>
+        <span class="qa-qtxt">Describe cloud security and its advantages.</span>
+        <span class="qa-arrow">▾</span>
+      </div>
+      <div class="qa-answer"><div class="qa-answer-inner">
+        <strong>Cloud Security Definition:</strong><br/>
+        Cloud security is a set of technologies, policies, controls, and services designed to protect cloud computing environments — including data, applications, and infrastructure — from cyber threats, unauthorized access, and data loss. It operates on a <strong>shared responsibility model</strong>: the cloud provider secures the infrastructure, while the customer secures their data and applications.<br/><br/>
+        <strong>Key Cloud Security Measures:</strong>
+        <ul>
+          <li><strong>Identity &amp; Access Management (IAM):</strong> Controls who can access which cloud resources.</li>
+          <li><strong>Data Encryption:</strong> Data encrypted at rest (AES-256) and in transit (TLS).</li>
+          <li><strong>Multi-Factor Authentication:</strong> Prevents unauthorized account access.</li>
+          <li><strong>Security Information &amp; Event Management (SIEM):</strong> Real-time monitoring for threats.</li>
+          <li><strong>DDoS Protection:</strong> Cloud providers (AWS, Google, Azure) have built-in DDoS mitigation.</li>
+          <li><strong>Automated Backups:</strong> Multi-region backups ensure data availability.</li>
+          <li><strong>Compliance Tools:</strong> Built-in compliance frameworks for GDPR, HIPAA, PCI-DSS.</li>
+        </ul>
+        <br/>
+        <strong>Advantages of Cloud Security:</strong>
+        <ul>
+          <li>✅ <strong>Centralized Security:</strong> Easier to manage security across all cloud services from one dashboard.</li>
+          <li>✅ <strong>Automatic Updates:</strong> Security patches applied by cloud providers without manual effort.</li>
+          <li>✅ <strong>Scalability:</strong> Security scales with usage — no infrastructure investment needed.</li>
+          <li>✅ <strong>Disaster Recovery:</strong> Multi-region backups ensure rapid recovery.</li>
+          <li>✅ <strong>Cost-Effective:</strong> Eliminates need for expensive on-premises security hardware.</li>
+          <li>✅ <strong>Advanced Threat Protection:</strong> Cloud providers use AI/ML to detect anomalies and threats.</li>
+          <li>⚠️ <strong>Shared Responsibility:</strong> Customers must still secure their own data, configurations, and access.</li>
+        </ul>
+      </div></div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══════════════ PRACTICAL QUESTIONS ══════════════ -->
+<div class="sec" id="prac">
+  <div class="sec-tag">Section D</div>
+  <h2 class="sec-title">Practical / Application-Based Questions</h2>
+
+  <div class="prac-grid">
+
+    <div class="prac-card">
+      <div class="prac-head">
+        <div class="prac-icon">🏫</div>
+        <div class="prac-title">How can you secure a computer in a school lab?</div>
+        <span class="prac-num">P.01</span>
+      </div>
+      <div class="prac-body">
+        <p>A school computer lab must be protected at both physical and digital levels. Here is a comprehensive security plan:</p>
+        <ul class="steps">
+          <li><span class="step-dot">1</span>Lock the lab room when not in use; install a strong door lock or keypad. Allow access only during class hours.</li>
+          <li><span class="step-dot">2</span>Attach cable locks to all desktop computers and monitors to prevent theft.</li>
+          <li><span class="step-dot">3</span>Install CCTV cameras at entrance and inside the lab. Display warning signs.</li>
+          <li><span class="step-dot">4</span>Create separate limited user accounts for students — no admin privileges. Students should not be able to install software.</li>
+          <li><span class="step-dot">5</span>Install updated antivirus on all computers (Windows Defender or free tools like Avast for Education).</li>
+          <li><span class="step-dot">6</span>Keep OS and software updated with latest security patches.</li>
+          <li><span class="step-dot">7</span>Use a network firewall to block malicious websites and filter content through a DNS filter (like CleanBrowsing).</li>
+          <li><span class="step-dot">8</span>Disable USB ports or use USB lockdown software to prevent students from using unauthorized storage devices.</li>
+          <li><span class="step-dot">9</span>Use a UPS (Uninterruptible Power Supply) to protect computers from sudden power cuts.</li>
+          <li><span class="step-dot">10</span>Educate students on responsible computer use and consequences of misuse.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prac-card">
+      <div class="prac-head">
+        <div class="prac-icon">🔒</div>
+        <div class="prac-title">What steps will you take to protect your personal data online?</div>
+        <span class="prac-num">P.02</span>
+      </div>
+      <div class="prac-body">
+        <p>Protecting personal data online requires consistent good habits and the right tools:</p>
+        <ul class="steps">
+          <li><span class="step-dot">1</span>Use strong, unique passwords for every account (at least 12 characters with symbols). Use a password manager like Bitwarden.</li>
+          <li><span class="step-dot">2</span>Enable Two-Factor Authentication (2FA) on all important accounts — Gmail, Facebook, banking apps.</li>
+          <li><span class="step-dot">3</span>Never click suspicious links in emails or SMS. Always verify the sender before clicking.</li>
+          <li><span class="step-dot">4</span>Keep your phone and computer updated with the latest security patches.</li>
+          <li><span class="step-dot">5</span>Review privacy settings on social media — limit who can see your posts, photos, and contact info.</li>
+          <li><span class="step-dot">6</span>Use HTTPS websites only — look for the padlock icon in the browser address bar.</li>
+          <li><span class="step-dot">7</span>Avoid using public Wi-Fi for banking or sensitive tasks. Use a VPN if necessary.</li>
+          <li><span class="step-dot">8</span>Regularly back up important data to an external drive or secure cloud storage.</li>
+          <li><span class="step-dot">9</span>Do not share personal information (NID number, bank details) on social media or with unknown sources.</li>
+          <li><span class="step-dot">10</span>Monitor bank statements and account activity regularly for unauthorized transactions.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prac-card">
+      <div class="prac-head">
+        <div class="prac-icon">🏢</div>
+        <div class="prac-title">How can a company protect its network from hackers?</div>
+        <span class="prac-num">P.03</span>
+      </div>
+      <div class="prac-body">
+        <p>A company must implement a multi-layered network security strategy:</p>
+        <ul class="steps">
+          <li><span class="step-dot">1</span>Deploy a next-generation firewall (NGFW) to filter all incoming and outgoing network traffic based on security rules.</li>
+          <li><span class="step-dot">2</span>Use a VPN for all remote employees to ensure encrypted, secure connections to company resources.</li>
+          <li><span class="step-dot">3</span>Segment the network — keep employee workstations, servers, and IoT devices on separate network zones.</li>
+          <li><span class="step-dot">4</span>Install an Intrusion Detection and Prevention System (IDS/IPS) to detect and block suspicious activity in real-time.</li>
+          <li><span class="step-dot">5</span>Enforce strong password policies and mandatory MFA for all company accounts, especially email and admin panels.</li>
+          <li><span class="step-dot">6</span>Conduct regular penetration testing to find and fix vulnerabilities before attackers do.</li>
+          <li><span class="step-dot">7</span>Keep all network devices (routers, switches) and server software updated and patched.</li>
+          <li><span class="step-dot">8</span>Implement a Security Information and Event Management (SIEM) system for centralized monitoring and alerting.</li>
+          <li><span class="step-dot">9</span>Train employees on phishing awareness — most breaches start with a phishing email clicked by an employee.</li>
+          <li><span class="step-dot">10</span>Create and rehearse an Incident Response Plan (IRP) so the team knows exactly what to do if a breach occurs.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prac-card">
+      <div class="prac-head">
+        <div class="prac-icon">📱</div>
+        <div class="prac-title">Suggest security measures for mobile phones.</div>
+        <span class="prac-num">P.04</span>
+      </div>
+      <div class="prac-body">
+        <p>Mobile phones contain enormous amounts of personal data and require dedicated security attention:</p>
+        <ul class="steps">
+          <li><span class="step-dot">1</span>Set a strong PIN, password, or biometric lock (fingerprint/face). Avoid simple patterns like "L" shapes.</li>
+          <li><span class="step-dot">2</span>Enable automatic screen lock after 30 seconds of inactivity.</li>
+          <li><span class="step-dot">3</span>Keep the mobile OS and all apps updated — updates fix security vulnerabilities.</li>
+          <li><span class="step-dot">4</span>Download apps only from official stores (Google Play Store, Apple App Store). Avoid APK files from unknown sources.</li>
+          <li><span class="step-dot">5</span>Review app permissions — a flashlight app should not need access to your contacts or location.</li>
+          <li><span class="step-dot">6</span>Enable remote wipe (Find My Device) so you can erase data if the phone is stolen.</li>
+          <li><span class="step-dot">7</span>Use a reputable mobile antivirus app (Malwarebytes Mobile, Bitdefender Mobile).</li>
+          <li><span class="step-dot">8</span>Enable full-disk encryption on Android. This is automatic on iPhones.</li>
+          <li><span class="step-dot">9</span>Avoid connecting to unknown or public Wi-Fi networks. Use mobile data for banking transactions.</li>
+          <li><span class="step-dot">10</span>Back up phone data regularly to secure cloud storage or a computer.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="prac-card">
+      <div class="prac-head">
+        <div class="prac-icon">📸</div>
+        <div class="prac-title">How can students protect their social media accounts?</div>
+        <span class="prac-num">P.05</span>
+      </div>
+      <div class="prac-body">
+        <p>Social media accounts are prime targets for hackers and cyberbullies. Students should follow these steps:</p>
+        <ul class="steps">
+          <li><span class="step-dot">1</span>Use a strong, unique password for each social media account. Never use your name, birthday, or "12345" as a password.</li>
+          <li><span class="step-dot">2</span>Enable Two-Factor Authentication (2FA) on Facebook, Instagram, TikTok, and other platforms.</li>
+          <li><span class="step-dot">3</span>Set your profile to private — only people you know should see your posts and personal information.</li>
+          <li><span class="step-dot">4</span>Do not accept friend/follow requests from strangers. Verify identities before connecting.</li>
+          <li><span class="step-dot">5</span>Never share your password with anyone — not even close friends.</li>
+          <li><span class="step-dot">6</span>Be careful what you post — photos with location tags, school uniforms, or home addresses can be used by predators.</li>
+          <li><span class="step-dot">7</span>Log out of social media when using shared computers at school or internet cafes.</li>
+          <li><span class="step-dot">8</span>Check active sessions regularly (Settings → Security → Active Sessions) and log out unknown devices.</li>
+          <li><span class="step-dot">9</span>Report cyberbullying and harassment immediately using platform tools, and inform a teacher or parent.</li>
+          <li><span class="step-dot">10</span>Be skeptical of giveaways, prize notifications, and messages asking you to click links — these are usually phishing attempts.</li>
+        </ul>
+
+        <div class="box bx-navy" style="margin-top:16px;">
+          <div class="box-title">🇳🇵 Report Cyber Crime in Nepal</div>
+          <p>If you experience cyber crime or social media harassment in Nepal, report it at <strong>cybercrime.gov.np</strong> or contact Nepal Police Cyber Bureau at <strong>1-9861003606</strong>. You can also visit the nearest police station and file a complaint under the Electronic Transaction Act 2063.</p>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+</div><!-- /content -->
+
+<footer>
+  <div>
+    <strong>Types of Computer Security</strong> — Complete Study Guide<br/>
+    Computer Science · Lab Reference · 2025
+  </div>
+  <div style="text-align:right;">
+    Instructor: <strong>Jaya Sundar Shilpakar</strong><br/>
+    <span style="font-family:'Fira Code',monospace;font-size:0.65rem;">Physical · Network · Data · Cyber · Cloud · Legal</span>
+  </div>
+</footer>
+
+</div><!-- /main -->
+
+<script>
+// Accordion for Q&A
+document.querySelectorAll('.qa-item').forEach(item => {
+  item.querySelector('.qa-question').addEventListener('click', () => {
+    const isOpen = item.classList.contains('open');
+    // close siblings
+    item.closest('.qa-body').querySelectorAll('.qa-item').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// Active nav tracking
+const sections = document.querySelectorAll('[id]');
+const links = document.querySelectorAll('.sb-link');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector(`.sb-link[href="#${entry.target.id}"]`);
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-15% 0px -75% 0px' });
+sections.forEach(s => observer.observe(s));
+
+// Smooth scroll
+links.forEach(l => {
+  l.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(l.getAttribute('href'));
+    if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+});
+</script>
+</body>
+</html>
